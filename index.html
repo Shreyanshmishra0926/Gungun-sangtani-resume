@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gungun Sangtani — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080A0E;
+    --surface: #0F1117;
+    --border: rgba(255,255,255,0.07);
+    --accent: #E8C86E;
+    --accent-dim: rgba(232, 200, 110, 0.12);
+    --text: #F0EDE8;
+    --muted: #6B6E7A;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,200,110,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 9vw, 112px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+  }
+
+  .hero-bio {
+    max-width: 580px;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(240,237,232,0.75);
+    line-height: 1.75;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.48s forwards;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .contact-item:hover { color: var(--accent); }
+  .contact-item .dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* BG DECORATIVE NUMBER */
+  .hero-bg-num {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 320px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.015);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  section.visible { opacity: 1; transform: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 52px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: none; padding-top: 0; }
+
+  .exp-meta {}
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .exp-company {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .exp-content {}
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-bullets li {
+    padding-left: 20px;
+    position: relative;
+    color: rgba(240,237,232,0.7);
+    font-size: 14px;
+    font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .highlight { color: var(--accent); font-weight: 500; }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .edu-card {
+    background: var(--surface);
+    padding: 28px 28px 32px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card:hover {
+    border-color: rgba(232,200,110,0.25);
+    background: #13151C;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .edu-card:hover::before { transform: scaleX(1); }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .edu-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .skill-tag {
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+    gap: 20px;
+  }
+  .cert-item:hover { border-color: rgba(232,200,110,0.2); }
+  .cert-name {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 56px 0;
+    text-align: center;
+    border: none;
+    opacity: 0;
+    transform: none;
+  }
+  footer.visible { opacity: 1; }
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .footer-dot {
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 0 10px;
+    vertical-align: middle;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .page { padding: 0 20px; }
+    .hero { padding: 72px 0 56px; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .hero-bg-num { display: none; }
+    section { padding: 60px 0; }
+    .cert-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+    section { opacity: 1; transform: none; }
+    footer { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg-num">GS</div>
+    <p class="hero-eyebrow">Business Strategy · Marketing · Analytics</p>
+    <h1 class="hero-name">Gungun<br><span>Sangtani</span></h1>
+    <p class="hero-bio">
+      Driven BBA finalist who turns strategy into execution — blending analytical precision with marketing instinct to accelerate business outcomes. Certified, multi-disciplined, and relentlessly growth-oriented.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-item" href="tel:6387312751"><span class="dot"></span>+91 6387 312 751</a>
+      <a class="contact-item" href="mailto:gungunsangtani@gmail.com"><span class="dot"></span>gungunsangtani@gmail.com</a>
+      <span class="contact-item"><span class="dot"></span>Kanpur, Uttar Pradesh</span>
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Work Experience</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">2024</span>
+        <span class="exp-company">Skillcraft Technology</span>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Digital Marketing Intern</div>
+        <ul class="exp-bullets">
+          <li>Engineered end-to-end <span class="highlight">social media strategies</span> and executed high-impact campaigns that drove measurable audience engagement.</li>
+          <li>Delivered performance that <span class="highlight">earned a Letter of Recommendation</span> — recognition reserved for top-performing interns.</li>
+          <li>Optimized content pipelines across platforms, accelerating brand visibility within a compressed <span class="highlight">one-month sprint</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Education</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Business Administration</div>
+        <div class="edu-school">Jagran College of Arts, Science & Commerce, Kanpur</div>
+        <div class="edu-score">In Progress</div>
+        <div class="edu-year">2023 – 2026 (Expected)</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Class 12 — Commerce (ISC)</div>
+        <div class="edu-school">Swaraj India Public School, Kanpur</div>
+        <div class="edu-score">82.5%</div>
+        <div class="edu-year">2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Class 10 (ICSE)</div>
+        <div class="edu-school">Swaraj India Public School, Kanpur</div>
+        <div class="edu-score">87.5%</div>
+        <div class="edu-year">2021</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Skills & Expertise</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-tag">Advanced Excel</div>
+      <div class="skill-tag">Power BI</div>
+      <div class="skill-tag">Canva</div>
+      <div class="skill-tag">Strategic Thinking</div>
+      <div class="skill-tag">Critical Thinking</div>
+      <div class="skill-tag">Problem Solving</div>
+      <div class="skill-tag">Project Management</div>
+      <div class="skill-tag">Presentation</div>
+      <div class="skill-tag">Communication</div>
+      <div class="skill-tag">Time Management</div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Certifications</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <span class="cert-name">Strategy for Management Consultants & Business Analysts</span>
+        <span class="cert-issuer">Udemy</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Digital Skills: Digital Marketing</span>
+        <span class="cert-issuer">Accenture · FutureLearn</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Introduction to Strategy Consulting Job Simulation</span>
+        <span class="cert-issuer">Forage</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Advanced Excel, Power BI & Personality Development</span>
+        <span class="cert-issuer">Avika Technologies · Jan–Mar 2025</span>
+      </div>
+      <div class="cert-item">
+        <span class="cert-name">Financial Literacy</span>
+        <span class="cert-issuer">Infosys Springboard · 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Gungun Sangtani</span>
+    <span class="footer-dot"></span>
+    <span class="footer-name">Resume · 2025</span>
+  </footer>
+
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, .skill-tag, .cert-item, .edu-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px'; cursor.style.height = '18px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section, footer').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
